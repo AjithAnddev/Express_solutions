@@ -1,0 +1,9 @@
+const menuButton=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.nav');
+menuButton?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'✕':'☰'});
+nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton?.setAttribute('aria-expanded','false');if(menuButton)menuButton.textContent='☰'}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{const select=document.querySelector('select[name="service"]');if(select){const value=link.dataset.service;const option=[...select.options].find(o=>o.text.toLowerCase().includes(value.toLowerCase())||value.toLowerCase().includes(o.text.toLowerCase()));if(option)select.value=option.value||option.text;}}));
+document.getElementById('enquiryForm')?.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(event.currentTarget);const name=String(data.get('name')||'').trim();const phone=String(data.get('phone')||'').trim();const service=String(data.get('service')||'').trim();const message=String(data.get('message')||'').trim();const body=`Hello Express Solutions,\n\nI would like to make an enquiry.\nName: ${name}\nContact: ${phone}\nInterested in: ${service}\nMessage: ${message||'Please contact me with more details.'}`;window.open(`https://wa.me/918220334987?text=${encodeURIComponent(body)}`,'_blank','noopener');});
+document.getElementById('year').textContent=new Date().getFullYear();
